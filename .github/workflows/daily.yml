@@ -1,0 +1,66 @@
+name: Depot täglich
+
+on:
+  schedule:
+    - cron: "30 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: depot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HAS_SMTP: ${{ secrets.MAIL_PASSWORD != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Abhaengigkeiten
+        run: pip install -r requirements.txt
+
+      - name: Engine
+        run: python engine.py run
+
+      - name: Bericht erzeugen
+        env:
+          MAIL_SERVER: ${{ secrets.MAIL_SERVER }}
+          MAIL_PORT: ${{ secrets.MAIL_PORT }}
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          PAGE_URL: ${{ vars.PAGE_URL }}
+        run: python report.py
+
+      - name: Bericht als Issue-Kommentar
+        if: ${{ env.HAS_SMTP != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          subj="$(cat report_subject.txt)"
+          [ -z "$subj" ] && exit 0
+          num=$(gh issue list --state open --search "Depot-Bericht in:title" --json number -q '.[0].number')
+          if [ -z "$num" ]; then
+            num=$(gh issue create --title "Depot-Bericht" --body "Hier kommt jeden Handelstag der Bericht. @${{ github.repository_owner }}" | grep -o '[0-9]*$')
+          fi
+          { echo "@${{ github.repository_owner }}"; echo; cat report.md; } > body.md
+          gh issue comment "$num" --body-file body.md
+
+      - name: Stand sichern
+        run: |
+          git config user.name "depot-bot"
+          git config user.email "depot-bot@users.noreply.github.com"
+          git add state.json live.json
+          git diff --cached --quiet || git commit -m "Depot $(date -u +%F)"
+          git push
