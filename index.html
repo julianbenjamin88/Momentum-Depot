@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Momentum-Depot</title>
+<meta name="claude:search" content="Tracker für ein regelbasiertes Momentum-Aktiendepot mit US-Aktien, getrennt in Aktiendepot und Golddepot. Zeigt Positionen mit Stückzahl, Einstand, Stopp, die letzten Käufe und Verkäufe, den Marktfilter, die Watchlist und den Topf für realisierte Gewinne, der ab 1.000 in Gold geht. Dunkle Finanz-Ansicht mit Verlaufschart, umschaltbar zwischen Live-Depot und Simulation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--line:#3a2742;--ink:#fff;--mute:#b9a9c6;--rose:#ff8fa3;--dusk:#8f7aa8;--up:#7fe0b0;--gold:#e8c26a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 18px}
+header{padding:28px 0 18px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+.meta{color:var(--mute);font-size:14px;margin-top:6px}
+.tabs{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;font-size:15px;color:var(--mute);min-height:24px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.tabs button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.simnote{background:var(--dusk);color:#140a18;padding:10px 20px;font-size:15px;display:none}
+.sim .simnote{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;padding:10px 0 34px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:clamp(46px,8vw,84px);font-weight:300;letter-spacing:-.02em}
+.eur{color:var(--mute);font-size:17px;margin-top:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card b{display:block;font:500 28px/1.1 "Inter Tight",sans-serif;margin:4px 0}
+.card small{color:var(--mute);font-size:13.5px;display:block}
+.k{font-size:14px;color:var(--mute)}
+.gold b{color:var(--gold)}
+.regime{display:flex;gap:12px;align-items:center;margin-top:18px;padding:14px 16px;border-radius:14px}
+.regime.off{background:#3a1622;border:1px solid #6b2a3c}.regime.on{background:#133126;border:1px solid #23604a}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}.off .dot{background:var(--rose)}.on .dot{background:var(--up)}
+.regime p{margin:0;font-size:15px}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slot{border-radius:14px;padding:14px 12px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg2);border:1px solid var(--line)}
+.slot.empty{background:transparent;border:1px dashed var(--line);color:var(--dusk);justify-content:center;align-items:center;font-size:14px}
+.slot .t{font:700 22px/1 "Inter Tight",sans-serif}
+.slot .n{color:var(--mute);font-size:13.5px}
+.slot .p{font:500 18px/1 "Inter Tight",sans-serif}
+.slot .bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden}.slot .bar i{display:block;height:100%;background:var(--rose)}
+.pot{margin-top:16px}
+.pot .track{height:14px;border-radius:7px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin:8px 0 6px}
+.pot .track i{display:block;height:100%;background:var(--gold)}
+.up{color:var(--up)}.dn{color:var(--rose)}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13.5px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+td.r,th.r{text-align:right}
+td.tk{font-weight:600}
+.empty-msg{color:var(--mute);padding:18px;border:1px dashed var(--line);border-radius:14px;font-size:15px}
+.acts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ord li{border-left-color:var(--gold)!important}
+.acts li{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:10px;padding:12px 14px}
+.tag{display:inline-block;font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--ink)}
+.tag.buy{background:#23604a}.tag.held{background:var(--dusk);color:#140a18}
+#chart{width:100%;height:300px;display:block}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#tip{position:absolute;pointer-events:none;background:#000c;border:1px solid var(--line);padding:8px 10px;border-radius:8px;font-size:13.5px;display:none;white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rules div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px;color:var(--mute)}
+.rules b{color:var(--ink);display:block;margin-bottom:4px;font-weight:600}
+footer{color:var(--dusk);font-size:13.5px;padding:24px 0 40px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="simnote">Simulation: Probelauf der gleichen Regeln von 2005 bis heute mit den heutigen Aktien, Ausführung jeweils zur nächsten Eröffnung. Das sind keine echten Trades.</div>
+<div class="w">
+<header>
+  <div><h1>Momentum-Depot</h1><div class="meta" id="meta">Lade Daten …</div></div>
+  <div class="tabs" role="group" aria-label="Ansicht"><button id="b-live" aria-pressed="true">Live-Depot</button><button id="b-sim" aria-pressed="false">Simulation 2005–heute</button></div>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="k">Gesamtvermögen</div>
+    <div class="big" id="total">–</div>
+    <div class="eur" id="totalEur"></div>
+    <div class="split">
+      <div class="card"><span class="k">Aktiendepot</span><b id="stk">–</b><small id="stkSub"></small></div>
+      <div class="card gold"><span class="k">Golddepot</span><b id="gld">–</b><small id="gldSub"></small></div>
+    </div>
+    <div class="regime" id="regime"><span class="dot"></span><p id="regimeTxt"></p></div>
+  </div>
+  <div>
+    <div class="k" style="margin-bottom:8px" id="slotsHead">Depotplätze</div>
+    <div class="slots" id="slots"></div>
+    <div class="pot">
+      <div class="k">Gewinntopf → Gold (realisierte Gewinne minus Verluste, ab 1.000 USD Goldkauf)</div>
+      <div class="track"><i id="potBar"></i></div>
+      <div id="potTxt" style="font-size:15px"></div>
+    </div>
+  </div>
+</div>
+
+<section id="todo">
+  <h2>Nächste Schritte</h2>
+  <p class="sub" id="todoSub"></p>
+  <ul class="acts" id="acts"></ul>
+  <h3 style="font:500 20px/1.2 'Inter Tight',sans-serif;margin:22px 0 8px">Orders zur nächsten Eröffnung</h3>
+  <p class="sub" style="margin-bottom:10px">Als Market-Order zur US-Eröffnung (15:30 Uhr MEZ) aufgeben</p>
+  <ul class="acts ord" id="orders"></ul>
+</section>
+
+<section id="verlauf">
+  <h2>Verlauf</h2>
+  <p class="sub">Aktiendepot inklusive Cash und Golddepot, gestapelt, in USD</p>
+  <div class="legend"><span><i style="background:var(--dusk)"></i>Aktiendepot + Cash</span><span><i style="background:var(--gold)"></i>Golddepot</span></div>
+  <div style="position:relative"><svg id="chart"></svg><div id="tip"></div></div>
+  <div class="empty-msg" id="chartEmpty" hidden>Der Verlauf erscheint nach den ersten Handelstagen.</div>
+</section>
+
+<section id="aktien">
+  <h2>Aktiendepot</h2>
+  <p class="sub" id="aktSub"></p>
+  <div id="dipWrap"></div>
+  <div id="posWrap"></div>
+</section>
+
+<section id="trades">
+  <div class="two">
+    <div><h2>Zuletzt gekauft</h2><p class="sub">Neueste zuerst</p><div id="buys"></div></div>
+    <div><h2>Zuletzt verkauft</h2><p class="sub">Mit realisiertem Gewinn oder Verlust</p><div id="sells"></div></div>
+  </div>
+</section>
+
+<section id="gold">
+  <h2>Golddepot</h2>
+  <p class="sub" id="goldSub"></p>
+  <div class="split" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0 0 18px" id="goldCards"></div>
+  <div id="lots"></div>
+</section>
+
+<section id="watch">
+  <h2>Watchlist</h2>
+  <p class="sub">Top 30 nach Momentum (12 und 6 Monate ohne letzten Monat, geteilt durch die Schwankung). Nur Aktien über ihrer 238-Tage-Linie mit 50-Tage- über 238-Tage-Linie. Gekauft wird aus Rang 1–15.</p>
+  <div id="wl"></div>
+</section>
+
+<section id="regeln">
+  <h2>Regeln</h2>
+  <p class="sub">So entscheidet die Engine bei jedem Review (Dienstag und Freitag nach US-Börsenschluss)</p>
+  <div class="rules">
+    <div><b>Marktfilter</b>S&amp;P 500 (SPY) über der 238-Tage-Linie: Käufe erlaubt. Darunter: keine Neukäufe, Stopps enger.</div>
+    <div><b>Depot</b>Höchstens 10 Aktien, je etwa 1/10 des Aktiendepots, nur ganze Stücke.</div>
+    <div><b>Stopp-Ausführung</b>Maßgeblich ist der Schlusskurs: Schließt eine Aktie unter ihrem Stopp, wird sie am nächsten Handelstag zur Eröffnung verkauft. Die Engine prüft das täglich.</div>
+    <div><b>Käufe</b>Signale am Review-Tag nach Börsenschluss, gekauft wird zur Eröffnung am nächsten Handelstag.</div>
+    <div><b>Anfangsstopp</b>3 × durchschnittliche Tagesschwankung (ATR 20) unter Einstieg, höchstens −15 %.</div>
+    <div><b>Nachziehstopp</b>3,5 × ATR unter dem Hoch; bei rotem Marktfilter 2,5 ×; ab +25 % Gewinn 3 ×. Stopps steigen nur.</div>
+    <div><b>Trendbruch</b>Verkauf, wenn der Kurs mehr als 3 % unter die 238-Tage-Linie fällt.</div>
+    <div><b>Dip-Buy</b>Marktfilter rot und VIX schließt am Review-Tag bei 35 oder höher: 50 % des Aktiendepots in einen S&amp;P-500-ETF. Stopp −12 % auf Schlusskurs. Verkauf, sobald der Marktfilter grün wird (Übergabe an die Aktien), spätestens nach einem Jahr. Wieder aktiv, wenn der VIX unter 25 fällt.</div>
+    <div><b>Gold</b>Erreicht der Topf aus realisierten Gewinnen minus Verlusten 1.000 USD, geht er komplett in Gold. Gold wird nicht verkauft.</div>
+  </div>
+</section>
+<footer id="foot"></footer>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=0)=>Number(v).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=(v,d=0)=>nf(v,d)+' $';
+const pct=(v,d=1)=>(v>0?'+':'')+nf(v*100,d)+' %';
+const cls=v=>v>0?'up':v<0?'dn':'';
+const dt=s=>{if(!s)return'–';const[y,m,d]=s.split('-');return`${d}.${m}.${y}`};
+const cache={};let mode='live';
+try{if(localStorage.getItem('md-mode')==='sim')mode='sim'}catch(e){}
+
+function nextReview(asof){const d=new Date(asof+'T12:00:00');do{d.setDate(d.getDate()+1)}while(![2,5].includes(d.getDay()));return d.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit'})}
+
+function table(cols,rows,stack=true){
+  return `<div class="scroll"><table class="${stack?'stack':''}"><thead><tr>${cols.map(c=>`<th class="${c.r?'r':''}">${esc(c.h)}</th>`).join('')}</tr></thead><tbody>${
+    rows.map(r=>`<tr>${cols.map(c=>`<td class="${c.r?'r ':''}${c.c?c.c(r):''}">${c.f(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+function render(D){
+  document.body.classList.toggle('sim',mode==='sim');
+  $('b-live').setAttribute('aria-pressed',mode==='live');$('b-sim').setAttribute('aria-pressed',mode==='sim');
+  const S=D.stocks,G=D.gold,R=D.regime;
+  $('meta').textContent=`Kursstand ${dt(D.asof)} · Start ${dt(D.start_date)} mit ${usd(D.start_capital)} · aktualisiert ${D.generated}`;
+  $('total').textContent=usd(D.total);
+  $('totalEur').textContent=`≈ ${nf(D.total/D.eurusd)} € (EUR/USD ${nf(D.eurusd,4)}) · ${pct(D.total/D.start_capital-1)} seit Start`;
+  $('stk').textContent=usd(S.total);
+  $('stkSub').textContent=`${usd(S.value-(S.dip?S.dip.value:0))} in Aktien${S.dip?' · '+usd(S.dip.value)+' Dip-ETF':''} · ${usd(S.cash)} Cash`;
+  $('gld').textContent=usd(G.value);
+  $('gldSub').textContent=G.oz>0?`${nf(G.oz,3)} oz = ${nf(G.grams,1)} g · eingezahlt ${usd(G.invested)}`:'Noch kein Gold gekauft';
+  const rg=$('regime');rg.className='regime '+(R.risk_on?'on':'off');
+  $('regimeTxt').innerHTML=R.risk_on
+    ?`<b>Marktfilter GRÜN.</b> SPY ${esc(nf(R.spy,2))} liegt ${esc(pct(R.dist))} über der 238-Tage-Linie (${esc(nf(R.sma,2))}). Käufe erlaubt.`
+    :`<b>Marktfilter ROT.</b> SPY ${esc(nf(R.spy,2))} liegt ${esc(pct(R.dist))} unter der 238-Tage-Linie (${esc(nf(R.sma,2))}), ${esc(pct(R.spy_ath_dist))} vom Hoch. Keine Neukäufe.`;
+  $('regimeTxt').innerHTML+=R.vix!=null?` VIX ${esc(nf(R.vix,1))}${R.risk_on?'':(S.dip?' · Dip-Position offen':D.dip_armed?' · Dip-Buy ab VIX 35 bereit':' · Dip-Buy wieder bereit, wenn VIX unter 25')}.`:'';
+
+  const P=S.positions;
+  $('slotsHead').textContent=`Depotplätze: ${P.length} von 10 belegt`;
+  const slots=P.map(p=>{const span=(p.price-p.stop)/(p.price||1);const w=Math.max(4,Math.min(100,span/0.2*100));
+    return `<div class="slot"><div><div class="t">${esc(p.ticker)}</div><div class="n">${esc(nf(p.n,p.n%1?4:0))} Stk · ${esc(usd(p.value))}</div></div>
+    <div><div class="p ${cls(p.pnl_pct)}">${esc(pct(p.pnl_pct))}</div><div class="n" style="margin:4px 0">Stopp ${esc(pct(p.stop_dist))}</div><div class="bar"><i style="width:${w}%"></i></div></div></div>`});
+  while(slots.length<10)slots.push('<div class="slot empty">frei</div>');
+  $('slots').innerHTML=slots.join('');
+
+  const b=S.bucket,step=S.gold_step;
+  $('potBar').style.width=Math.max(0,Math.min(100,b/step*100))+'%';
+  $('potTxt').innerHTML=b>=0?`<b>${esc(usd(b))}</b> von ${esc(usd(step))}, noch ${esc(usd(step-b))} bis zum nächsten Goldkauf`
+    :`<b class="dn">${esc(usd(b))}</b>: Erst müssen realisierte Verluste aufgeholt werden, dann ${esc(usd(step))} bis zum Goldkauf`;
+
+  $('todoSub').textContent=`Letztes Review ${dt(D.last_review)} · nächstes Review ${nextReview(D.asof)} · Stopps werden täglich auf Schlusskurs geprüft und zur nächsten Eröffnung ausgeführt.`;
+  $('acts').innerHTML=(D.actions||[]).map(a=>`<li>${esc(dt(a.date))}: ${esc(a.text)}</li>`).join('')||'<li>Keine Aktion nötig</li>';
+  const sideTxt={SELL:'VERKAUFEN',BUY:'KAUFEN',DIP_BUY:'DIP-KAUF',DIP_SELL:'DIP-VERKAUF'};
+  $('orders').innerHTML=(D.pending||[]).map(o=>`<li><b>${esc(dt(o.exec_date))}: ${esc(sideTxt[o.side]||o.side)} ${o.n?esc(nf(o.n,o.n%1?4:0))+' × ':''}${esc(o.ticker)}</b>${o.amount?' für ~'+esc(usd(o.amount)):''}${o.side==='SELL'&&S.positions.find(p=>p.ticker===o.ticker)?' (alle '+esc(nf(S.positions.find(p=>p.ticker===o.ticker).n))+' Stück)':''}. ${esc(o.reason)}</li>`).join('')||'<li>Keine offenen Orders</li>';
+
+  $('aktSub').textContent=`${P.length} Positionen · Aktien ${usd(S.value)} · Cash ${usd(S.cash)} · ${S.slots_free} Plätze frei`;
+  const dp=S.dip;
+  $('dipWrap').innerHTML=dp?`<div class="card" style="margin-bottom:14px;border-color:var(--rose)"><span class="k">Dip-Position (Index-ETF, zählt nicht als Depotplatz)</span><b>${esc(nf(dp.n))} × ${esc(dp.ticker)} · ${esc(usd(dp.value))}</b><small>Gekauft ${esc(dt(dp.entry_date))} zu ${esc(nf(dp.entry,2))} · Kurs ${esc(nf(dp.price,2))} · <span class="${cls(dp.pnl_pct)}">${esc(pct(dp.pnl_pct))}</span> · Stopp ${esc(nf(dp.stop,2))} (${esc(pct(dp.stop_dist))})</small></div>`:'';
+  $('posWrap').innerHTML=P.length?table([
+    {h:'Ticker',f:r=>esc(r.ticker),c:()=>'tk'},{h:'Stück',r:1,f:r=>esc(nf(r.n,r.n%1?4:0))},{h:'Gekauft',f:r=>esc(dt(r.entry_date))},
+    {h:'Einstand',r:1,f:r=>esc(nf(r.entry,2))},{h:'Kurs',r:1,f:r=>esc(nf(r.price,2))},{h:'Heute',r:1,f:r=>esc(pct(r.day)),c:r=>cls(r.day)},
+    {h:'Wert',r:1,f:r=>esc(usd(r.value))},{h:'+/−',r:1,f:r=>esc(pct(r.pnl_pct)),c:r=>cls(r.pnl)},
+    {h:'Stopp',r:1,f:r=>esc(nf(r.stop,2))},{h:'Abstand',r:1,f:r=>esc(pct(r.stop_dist))}],P)
+    :`<div class="empty-msg">Keine Aktien im Depot. ${R.risk_on?'Beim nächsten Review werden freie Plätze aus der Watchlist (Rang 1–15) gefüllt.':'Der Marktfilter ist rot: Das Kapital bleibt als Cash liegen, bis der S&amp;P 500 an einem Review-Tag wieder über seiner 238-Tage-Linie schließt.'}</div>`;
+
+  const T=D.trades||[];
+  const buys=T.filter(t=>t.side==='KAUF'||t.side==='DIP-KAUF').slice(0,12),sells=T.filter(t=>t.side==='VERKAUF'||t.side==='DIP-VERKAUF').slice(0,12);
+  $('buys').innerHTML=buys.length?table([{h:'Datum',f:r=>esc(dt(r.date))},{h:'Ticker',f:r=>esc(r.ticker)+(r.side.startsWith('DIP')?' (Dip)':''),c:()=>'tk'},{h:'Stück',r:1,f:r=>esc(nf(r.n,r.n%1?4:0))},
+    {h:'Kurs',r:1,f:r=>esc(nf(r.price,2))},{h:'Betrag',r:1,f:r=>esc(usd(r.amount))},{h:'Grund',f:r=>esc(r.reason)}],buys)
+    :'<div class="empty-msg">Noch keine Käufe.</div>';
+  $('sells').innerHTML=sells.length?table([{h:'Datum',f:r=>esc(dt(r.date))},{h:'Ticker',f:r=>esc(r.ticker)+(r.side.startsWith('DIP')?' (Dip)':''),c:()=>'tk'},{h:'Stück',r:1,f:r=>esc(nf(r.n,r.n%1?4:0))},
+    {h:'Kurs',r:1,f:r=>esc(nf(r.price,2))},{h:'Ergebnis',r:1,f:r=>esc(usd(r.pnl))+' ('+esc(pct(r.pnl_pct))+')',c:r=>cls(r.pnl)},{h:'Grund',f:r=>esc(r.reason)}],sells)
+    :'<div class="empty-msg">Noch keine Verkäufe.</div>';
+
+  const gp=G.oz>0?G.value/G.invested-1:0;
+  $('goldSub').textContent=`Getrennt vom Aktiendepot. Bewertet zum Gold-Future-Kurs (COMEX) von ${usd(G.price,2)} je Unze.`;
+  $('goldCards').innerHTML=[['Bestand',G.oz>0?`${nf(G.oz,3)} oz`:'0 oz',`${nf(G.grams,1)} g`],['Wert',usd(G.value),`≈ ${nf(G.value/D.eurusd)} €`],
+    ['Eingezahlt',usd(G.invested),`${G.lots.length} Käufe`],['Ø Kaufkurs',G.oz>0?usd(G.invested/G.oz,2):'–','je Unze'],['Ergebnis',G.oz>0?pct(gp):'–','unrealisiert']]
+    .map(([k,v,s],i)=>`<div class="card gold"><span class="k">${esc(k)}</span><b class="${i===4?cls(gp):''}">${esc(v)}</b><small>${esc(s)}</small></div>`).join('');
+  $('lots').innerHTML=G.lots.length?table([{h:'Datum',f:r=>esc(dt(r.date))},{h:'Betrag',r:1,f:r=>esc(usd(r.usd))},{h:'Kurs je oz',r:1,f:r=>esc(nf(r.price,2))},
+    {h:'Unzen',r:1,f:r=>esc(nf(r.oz,4))},{h:'Gramm',r:1,f:r=>esc(nf(r.oz*31.1035,2))},{h:'Wert heute',r:1,f:r=>esc(usd(r.oz*G.price))}],G.lots)
+    :'<div class="empty-msg">Noch keine Goldkäufe. Der erste folgt, sobald 1.000 USD Gewinn realisiert sind.</div>';
+
+  $('wl').innerHTML=table([{h:'Rang',r:1,f:r=>esc(r.rank)},{h:'Ticker',f:r=>esc(r.ticker),c:()=>'tk'},{h:'Kurs',r:1,f:r=>esc(nf(r.price,2))},
+    {h:'12 M',r:1,f:r=>esc(pct(r.mom12)),c:r=>cls(r.mom12)},{h:'6 M',r:1,f:r=>esc(pct(r.mom6)),c:r=>cls(r.mom6)},{h:'Vola',r:1,f:r=>esc(nf(r.vol*100,0)+' %')},
+    {h:'Status',f:r=>r.held?'<span class="tag held">im Depot</span>':r.rank<=15?'<span class="tag buy">Kaufzone</span>':'<span class="tag">beobachten</span>'}],D.watchlist||[]);
+
+  $('foot').textContent=`Alle Werte in USD. Kurse von Yahoo Finance, geprüft gegen FRED; Signale auf Schlusskurs, Ausführung zur nächsten Eröffnung; Gebühren 0,2 % je Seite, ohne Steuern. ${D.stale&&D.stale.length?'Ohne aktuelle Kurse: '+D.stale.join(', ')+'. ':''}Keine Anlageberatung.`;
+  draw(D);
+}
+
+let curD=null;
+function draw(D){
+  curD=D;const svg=$('chart'),H=D.history||[];
+  const ok=H.length>=2;svg.style.display=ok?'block':'none';$('chartEmpty').hidden=ok;if(!ok)return;
+  const W=svg.clientWidth||600,h=300,m={l:56,r:10,t:10,b:26};
+  const xs=H.map(p=>new Date(p.date+'T12:00:00').getTime());
+  const x0=xs[0],x1=xs[xs.length-1],tot=H.map(p=>p.stocks+p.cash+p.gold),ymax=Math.max(...tot)*1.05;
+  const X=t=>m.l+(t-x0)/(x1-x0||1)*(W-m.l-m.r),Y=v=>h-m.b-(v/ymax)*(h-m.t-m.b);
+  const area=(lo,hi)=>'M'+H.map((p,i)=>`${X(xs[i]).toFixed(1)},${Y(hi(p)).toFixed(1)}`).join('L')+'L'+H.map((p,i)=>i).reverse().map(i=>`${X(xs[i]).toFixed(1)},${Y(lo(H[i])).toFixed(1)}`).join('L')+'Z';
+  let ticks='';for(let k=0;k<=4;k++){const v=ymax/4*k;ticks+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#3a2742"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" fill="#b9a9c6" font-size="12">${nf(v/1000)}k</text>`}
+  const y0=new Date(x0).getFullYear(),y1=new Date(x1).getFullYear(),stepY=Math.max(1,Math.ceil((y1-y0)/Math.max(1,Math.floor(W/90))));
+  let xt='';if(y1>y0){for(let y=y0+1;y<=y1;y+=stepY){const t=new Date(y,0,1).getTime();xt+=`<text x="${X(t)}" y="${h-6}" text-anchor="middle" fill="#b9a9c6" font-size="12">${y}</text>`}}
+  else{[0,Math.floor(H.length/2),H.length-1].forEach(i=>{xt+=`<text x="${X(xs[i])}" y="${h-6}" text-anchor="middle" fill="#b9a9c6" font-size="12">${dt(H[i].date)}</text>`})}
+  svg.setAttribute('viewBox',`0 0 ${W} ${h}`);
+  svg.innerHTML=ticks+`<path d="${area(()=>0,p=>p.stocks+p.cash)}" fill="#8f7aa8"/><path d="${area(p=>p.stocks+p.cash,p=>p.stocks+p.cash+p.gold)}" fill="#e8c26a"/>`+xt+`<line id="cur" y1="${m.t}" y2="${h-m.b}" stroke="#fff" stroke-width="1" opacity="0"/>`;
+  svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;const t=x0+(px-m.l)/(W-m.l-m.r)*(x1-x0);
+    let i=0;while(i<xs.length-1&&xs[i+1]<=t)i++;const p=H[i];const cur=svg.querySelector('#cur');cur.setAttribute('x1',X(xs[i]));cur.setAttribute('x2',X(xs[i]));cur.setAttribute('opacity',.6);
+    const tip=$('tip');tip.style.display='block';tip.innerHTML=`<b>${esc(dt(p.date))}</b><br>Aktien + Cash ${esc(usd(p.stocks+p.cash))}<br>Gold ${esc(usd(p.gold))}<br>Gesamt ${esc(usd(p.stocks+p.cash+p.gold))}`;
+    const tx=Math.min(e.clientX-r.left+12,r.width-tip.offsetWidth-4);tip.style.left=Math.max(0,tx)+'px';tip.style.top='10px'};
+  svg.onpointerleave=()=>{$('tip').style.display='none';const c=svg.querySelector('#cur');if(c)c.setAttribute('opacity',0)};
+}
+const chartRO=new ResizeObserver(()=>{if(curD)draw(curD)});chartRO.observe($('chart').parentElement);
+
+async function load(m){
+  mode=m;try{localStorage.setItem('md-mode',m)}catch(e){}
+  try{if(!cache[m]){const r=await fetch(m+'.json',{cache:'no-store'});if(!r.ok)throw new Error(r.status);cache[m]=await r.json()}render(cache[m])}
+  catch(e){$('meta').textContent='Daten konnten nicht geladen werden ('+e.message+').'}
+}
+$('b-live').onclick=()=>load('live');$('b-sim').onclick=()=>load('sim');
+load(mode);
+}
+</script>
+</body>
+</html>

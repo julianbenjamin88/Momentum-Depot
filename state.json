@@ -1,0 +1,109 @@
+{
+ "config": {
+  "start_capital": 10000.0,
+  "max_pos": 10,
+  "watch_n": 30,
+  "buy_from_top": 15,
+  "cost": 0.002,
+  "ini_atr": 3.0,
+  "max_ini_loss": 0.15,
+  "trail_on": 3.5,
+  "trail_off": 2.5,
+  "trail_win": 3.0,
+  "win_level": 0.25,
+  "sma_long": 238,
+  "trend_exit": 0.97,
+  "gold_step": 1000.0,
+  "review_weekdays": [
+   1,
+   4
+  ],
+  "whole_shares": true,
+  "rank_vol_adj": true,
+  "max_per_sector": null,
+  "stop_mode": "close_daily",
+  "disaster_atr": null,
+  "dip": {
+   "enabled": true,
+   "vix": 35.0,
+   "alloc": 0.5,
+   "stop": 0.12,
+   "max_days": 252,
+   "rearm": 25.0,
+   "vehicle": "SPY",
+   "only_red": true,
+   "mode": "level",
+   "turn_drop": 0.25,
+   "confirm_green": 1
+  }
+ },
+ "start_date": "2026-12-15",
+ "last_run": "2026-12-15",
+ "cash": 10000.0,
+ "bucket": 0.0,
+ "positions": {},
+ "dip": null,
+ "dip_armed": true,
+ "pending": [],
+ "gold": {
+  "oz": 0.0,
+  "invested": 0.0,
+  "lots": []
+ },
+ "trades": [],
+ "history": [
+  {
+   "date": "2026-12-15",
+   "stocks": 0.0,
+   "cash": 10000.0,
+   "gold": 0.0
+  }
+ ],
+ "actions": [
+  {
+   "date": "2026-12-15",
+   "text": "Keine Aktion n\u00f6tig \u2013 Marktfilter ROT: keine Neuk\u00e4ufe"
+  }
+ ],
+ "green_n": 0,
+ "regime": {
+  "date": "2026-12-15",
+  "risk_on": false,
+  "spy": 688.57,
+  "sma": 725.45,
+  "vix": 25.4
+ },
+ "watchlist": [
+  "MPC",
+  "VLO",
+  "PSX",
+  "MSI",
+  "KO",
+  "TRV",
+  "TGT",
+  "ABBV",
+  "AMGN",
+  "GILD",
+  "COP",
+  "MCK",
+  "BRK-B",
+  "MRK",
+  "REGN",
+  "FAST",
+  "V",
+  "TMO",
+  "JNJ",
+  "LLY",
+  "ADP",
+  "MA",
+  "MU",
+  "MO",
+  "RSG",
+  "CTAS",
+  "AMD",
+  "COST",
+  "CL",
+  "UNP"
+ ],
+ "last_review": "2026-12-15"
+}

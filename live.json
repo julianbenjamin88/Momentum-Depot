@@ -1,0 +1,425 @@
+{
+ "asof": "2026-12-15",
+ "generated": "2026-12-16 13:31 UTC",
+ "start_date": "2026-12-15",
+ "start_capital": 10000.0,
+ "eurusd": 1.0743,
+ "regime": {
+  "risk_on": false,
+  "spy": 688.57,
+  "sma": 725.45,
+  "sma_len": 238,
+  "dist": -0.0508,
+  "spy_ath_dist": -0.1162,
+  "vix": 25.4
+ },
+ "stocks": {
+  "positions": [],
+  "dip": null,
+  "value": 0,
+  "cash": 10000.0,
+  "total": 10000.0,
+  "bucket": 0.0,
+  "gold_step": 1000.0,
+  "slots_free": 10
+ },
+ "gold": {
+  "oz": 0.0,
+  "grams": 0.0,
+  "price": 3738.1,
+  "value": 0.0,
+  "invested": 0.0,
+  "lots": []
+ },
+ "pending": [],
+ "trades": [],
+ "actions": [
+  {
+   "date": "2026-12-15",
+   "text": "Keine Aktion n\u00f6tig \u2013 Marktfilter ROT: keine Neuk\u00e4ufe"
+  }
+ ],
+ "last_review": "2026-12-15",
+ "watchlist": [
+  {
+   "rank": 1,
+   "ticker": "MPC",
+   "price": 335.3,
+   "mom12": 1.258,
+   "mom6": 0.66,
+   "vol": 0.3954,
+   "sector": "Energie",
+   "score": 2.425,
+   "held": false
+  },
+  {
+   "rank": 2,
+   "ticker": "VLO",
+   "price": 327.2,
+   "mom12": 1.2903,
+   "mom6": 0.5619,
+   "vol": 0.4009,
+   "sector": "Energie",
+   "score": 2.31,
+   "held": false
+  },
+  {
+   "rank": 3,
+   "ticker": "PSX",
+   "price": 229.95,
+   "mom12": 0.9121,
+   "mom6": 0.5483,
+   "vol": 0.3358,
+   "sector": "Energie",
+   "score": 2.174,
+   "held": false
+  },
+  {
+   "rank": 4,
+   "ticker": "MSI",
+   "price": 542.11,
+   "mom12": 0.4734,
+   "mom6": 0.3192,
+   "vol": 0.2309,
+   "sector": "Hardware",
+   "score": 1.716,
+   "held": false
+  },
+  {
+   "rank": 5,
+   "ticker": "KO",
+   "price": 93.33,
+   "mom12": 0.4347,
+   "mom6": 0.2437,
+   "vol": 0.1986,
+   "sector": "Basiskonsum",
+   "score": 1.708,
+   "held": false
+  },
+  {
+   "rank": 6,
+   "ticker": "TRV",
+   "price": 372.69,
+   "mom12": 0.4293,
+   "mom6": 0.3158,
+   "vol": 0.2473,
+   "sector": "Versicherung",
+   "score": 1.507,
+   "held": false
+  },
+  {
+   "rank": 7,
+   "ticker": "TGT",
+   "price": 158.61,
+   "mom12": 0.7207,
+   "mom6": 0.2281,
+   "vol": 0.3296,
+   "sector": "Basiskonsum",
+   "score": 1.439,
+   "held": false
+  },
+  {
+   "rank": 8,
+   "ticker": "ABBV",
+   "price": 280.53,
+   "mom12": 0.3606,
+   "mom6": 0.3438,
+   "vol": 0.2514,
+   "sector": "Gesundheit",
+   "score": 1.401,
+   "held": false
+  },
+  {
+   "rank": 9,
+   "ticker": "AMGN",
+   "price": 464.08,
+   "mom12": 0.4956,
+   "mom6": 0.3466,
+   "vol": 0.3096,
+   "sector": "Gesundheit",
+   "score": 1.36,
+   "held": false
+  },
+  {
+   "rank": 10,
+   "ticker": "GILD",
+   "price": 154.43,
+   "mom12": 0.4305,
+   "mom6": 0.3285,
+   "vol": 0.2876,
+   "sector": "Gesundheit",
+   "score": 1.319,
+   "held": false
+  },
+  {
+   "rank": 11,
+   "ticker": "COP",
+   "price": 123.04,
+   "mom12": 0.522,
+   "mom6": 0.2864,
+   "vol": 0.3093,
+   "sector": "Energie",
+   "score": 1.307,
+   "held": false
+  },
+  {
+   "rank": 12,
+   "ticker": "MCK",
+   "price": 1043.31,
+   "mom12": 0.3592,
+   "mom6": 0.4056,
+   "vol": 0.2974,
+   "sector": "Gesundheit",
+   "score": 1.286,
+   "held": false
+  },
+  {
+   "rank": 13,
+   "ticker": "BRK-B",
+   "price": 554.25,
+   "mom12": 0.187,
+   "mom6": 0.198,
+   "vol": 0.1523,
+   "sector": "Finanzdienste",
+   "score": 1.264,
+   "held": false
+  },
+  {
+   "rank": 14,
+   "ticker": "MRK",
+   "price": 135.94,
+   "mom12": 0.5164,
+   "mom6": 0.2905,
+   "vol": 0.331,
+   "sector": "Gesundheit",
+   "score": 1.219,
+   "held": false
+  },
+  {
+   "rank": 15,
+   "ticker": "REGN",
+   "price": 1010.46,
+   "mom12": 0.2939,
+   "mom6": 0.5561,
+   "vol": 0.3519,
+   "sector": "Gesundheit",
+   "score": 1.208,
+   "held": false
+  },
+  {
+   "rank": 16,
+   "ticker": "FAST",
+   "price": 51.32,
+   "mom12": 0.3421,
+   "mom6": 0.2112,
+   "vol": 0.2297,
+   "sector": "Ind. Dienste/Transport",
+   "score": 1.204,
+   "held": false
+  },
+  {
+   "rank": 17,
+   "ticker": "V",
+   "price": 417.06,
+   "mom12": 0.2337,
+   "mom6": 0.2828,
+   "vol": 0.2151,
+   "sector": "Finanzdienste",
+   "score": 1.2,
+   "held": false
+  },
+  {
+   "rank": 18,
+   "ticker": "TMO",
+   "price": 662.67,
+   "mom12": 0.2279,
+   "mom6": 0.4827,
+   "vol": 0.2972,
+   "sector": "Gesundheit",
+   "score": 1.196,
+   "held": false
+  },
+  {
+   "rank": 19,
+   "ticker": "JNJ",
+   "price": 255.67,
+   "mom12": 0.3723,
+   "mom6": 0.221,
+   "vol": 0.2541,
+   "sector": "Gesundheit",
+   "score": 1.167,
+   "held": false
+  },
+  {
+   "rank": 20,
+   "ticker": "LLY",
+   "price": 1347.48,
+   "mom12": 0.4134,
+   "mom6": 0.2894,
+   "vol": 0.316,
+   "sector": "Gesundheit",
+   "score": 1.112,
+   "held": false
+  },
+  {
+   "rank": 21,
+   "ticker": "ADP",
+   "price": 300.71,
+   "mom12": 0.1908,
+   "mom6": 0.405,
+   "vol": 0.2724,
+   "sector": "Ind. Dienste/Transport",
+   "score": 1.094,
+   "held": false
+  },
+  {
+   "rank": 22,
+   "ticker": "MA",
+   "price": 639.88,
+   "mom12": 0.1635,
+   "mom6": 0.3231,
+   "vol": 0.2243,
+   "sector": "Finanzdienste",
+   "score": 1.084,
+   "held": false
+  },
+  {
+   "rank": 23,
+   "ticker": "MU",
+   "price": 743.26,
+   "mom12": 2.2313,
+   "mom6": -0.2373,
+   "vol": 0.9245,
+   "sector": "Halbleiter",
+   "score": 1.078,
+   "held": false
+  },
+  {
+   "rank": 24,
+   "ticker": "MO",
+   "price": 73.63,
+   "mom12": 0.4291,
+   "mom6": 0.1383,
+   "vol": 0.273,
+   "sector": "Basiskonsum",
+   "score": 1.039,
+   "held": false
+  },
+  {
+   "rank": 25,
+   "ticker": "RSG",
+   "price": 240.72,
+   "mom12": 0.1984,
+   "mom6": 0.2178,
+   "vol": 0.2063,
+   "sector": "Ind. Dienste/Transport",
+   "score": 1.009,
+   "held": false
+  },
+  {
+   "rank": 26,
+   "ticker": "CTAS",
+   "price": 216.53,
+   "mom12": 0.2184,
+   "mom6": 0.2866,
+   "vol": 0.2581,
+   "sector": "Ind. Dienste/Transport",
+   "score": 0.978,
+   "held": false
+  },
+  {
+   "rank": 27,
+   "ticker": "AMD",
+   "price": 415.79,
+   "mom12": 1.5337,
+   "mom6": 0.0528,
+   "vol": 0.811,
+   "sector": "Halbleiter",
+   "score": 0.978,
+   "held": false
+  },
+  {
+   "rank": 28,
+   "ticker": "COST",
+   "price": 1011.81,
+   "mom12": 0.2581,
+   "mom6": 0.1246,
+   "vol": 0.2039,
+   "sector": "Basiskonsum",
+   "score": 0.938,
+   "held": false
+  },
+  {
+   "rank": 29,
+   "ticker": "CL",
+   "price": 94.74,
+   "mom12": 0.3028,
+   "mom6": 0.112,
+   "vol": 0.2225,
+   "sector": "Basiskonsum",
+   "score": 0.932,
+   "held": false
+  },
+  {
+   "rank": 30,
+   "ticker": "UNP",
+   "price": 279.53,
+   "mom12": 0.2795,
+   "mom6": 0.1361,
+   "vol": 0.2242,
+   "sector": "Ind. Dienste/Transport",
+   "score": 0.927,
+   "held": false
+  }
+ ],
+ "history": [
+  {
+   "date": "2026-12-15",
+   "stocks": 0.0,
+   "cash": 10000.0,
+   "gold": 0.0
+  }
+ ],
+ "config": {
+  "start_capital": 10000.0,
+  "max_pos": 10,
+  "watch_n": 30,
+  "buy_from_top": 15,
+  "cost": 0.002,
+  "ini_atr": 3.0,
+  "max_ini_loss": 0.15,
+  "trail_on": 3.5,
+  "trail_off": 2.5,
+  "trail_win": 3.0,
+  "win_level": 0.25,
+  "sma_long": 238,
+  "trend_exit": 0.97,
+  "gold_step": 1000.0,
+  "review_weekdays": [
+   1,
+   4
+  ],
+  "whole_shares": true,
+  "rank_vol_adj": true,
+  "max_per_sector": null,
+  "stop_mode": "close_daily",
+  "disaster_atr": null,
+  "dip": {
+   "enabled": true,
+   "vix": 35.0,
+   "alloc": 0.5,
+   "stop": 0.12,
+   "max_days": 252,
+   "rearm": 25.0,
+   "vehicle": "SPY",
+   "only_red": true,
+   "mode": "level",
+   "turn_drop": 0.25,
+   "confirm_green": 1
+  }
+ },
+ "stale": [],
+ "simulation": false,
+ "dip_armed": true,
+ "total": 10000.0
+}
