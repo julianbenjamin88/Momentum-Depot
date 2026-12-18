@@ -38,13 +38,104 @@
   }
  },
  "start_date": "2026-12-15",
- "last_run": "2026-12-17",
+ "last_run": "2026-12-18",
  "cash": 10000.0,
  "bucket": 0.0,
  "positions": {},
  "dip": null,
  "dip_armed": true,
- "pending": [],
+ "pending": [
+  {
+   "side": "BUY",
+   "ticker": "MPC",
+   "n": 2,
+   "atr": 13.04300537109375,
+   "reason": "Rang 1",
+   "signal": "2026-12-18",
+   "ref": 359.81
+  },
+  {
+   "side": "BUY",
+   "ticker": "PSX",
+   "n": 4,
+   "atr": 7.26550064086914,
+   "reason": "Rang 2",
+   "signal": "2026-12-18",
+   "ref": 246.47
+  },
+  {
+   "side": "BUY",
+   "ticker": "VLO",
+   "n": 2,
+   "atr": 11.737464060717963,
+   "reason": "Rang 3",
+   "signal": "2026-12-18",
+   "ref": 357.36
+  },
+  {
+   "side": "BUY",
+   "ticker": "KO",
+   "n": 10,
+   "atr": 1.6282003633782225,
+   "reason": "Rang 4",
+   "signal": "2026-12-18",
+   "ref": 93.38
+  },
+  {
+   "side": "BUY",
+   "ticker": "MSI",
+   "n": 1,
+   "atr": 12.10916717661193,
+   "reason": "Rang 5",
+   "signal": "2026-12-18",
+   "ref": 558.38
+  },
+  {
+   "side": "BUY",
+   "ticker": "TGT",
+   "n": 5,
+   "atr": 5.2532508850097654,
+   "reason": "Rang 6",
+   "signal": "2026-12-18",
+   "ref": 166.83
+  },
+  {
+   "side": "BUY",
+   "ticker": "GILD",
+   "n": 6,
+   "atr": 4.207658043209659,
+   "reason": "Rang 8",
+   "signal": "2026-12-18",
+   "ref": 156.56
+  },
+  {
+   "side": "BUY",
+   "ticker": "TRV",
+   "n": 2,
+   "atr": 7.851502198105703,
+   "reason": "Rang 9",
+   "signal": "2026-12-18",
+   "ref": 380.27
+  },
+  {
+   "side": "BUY",
+   "ticker": "CVX",
+   "n": 4,
+   "atr": 4.312998962402344,
+   "reason": "Rang 10",
+   "signal": "2026-12-18",
+   "ref": 200.57
+  },
+  {
+   "side": "BUY",
+   "ticker": "ABBV",
+   "n": 3,
+   "atr": 6.628501892089844,
+   "reason": "Rang 11",
+   "signal": "2026-12-18",
+   "ref": 285.17
+  }
+ ],
  "gold": {
   "oz": 0.0,
   "invested": 0.0,
@@ -69,53 +160,95 @@
    "stocks": 0.0,
    "cash": 10000.0,
    "gold": 0.0
+  },
+  {
+   "date": "2026-12-18",
+   "stocks": 0.0,
+   "cash": 10000.0,
+   "gold": 0.0
   }
  ],
  "actions": [
   {
-   "date": "2026-12-15",
-   "text": "Keine Aktion n\u00f6tig \u2013 Marktfilter ROT: keine Neuk\u00e4ufe"
+   "date": "2026-12-18",
+   "text": "KAUFEN 2 \u00d7 MPC zur Er\u00f6ffnung (Schluss 359.81), Stopp danach ~320.68"
+  },
+  {
+   "date": "2026-12-18",
+   "text": "KAUFEN 4 \u00d7 PSX zur Er\u00f6ffnung (Schluss 246.47), Stopp danach ~224.67"
+  },
+  {
+   "date": "2026-12-18",
+   "text": "KAUFEN 2 \u00d7 VLO zur Er\u00f6ffnung (Schluss 357.36), Stopp danach ~322.15"
+  },
+  {
+   "date": "2026-12-18",
+   "text": "KAUFEN 10 \u00d7 KO zur Er\u00f6ffnung (Schluss 93.38), Stopp danach ~88.50"
+  },
+  {
+   "date": "2026-12-18",
+   "text": "KAUFEN 1 \u00d7 MSI zur Er\u00f6ffnung (Schluss 558.38), Stopp danach ~522.05"
+  },
+  {
+   "date": "2026-12-18",
+   "text": "KAUFEN 5 \u00d7 TGT zur Er\u00f6ffnung (Schluss 166.83), Stopp danach ~151.07"
+  },
+  {
+   "date": "2026-12-18",
+   "text": "KAUFEN 6 \u00d7 GILD zur Er\u00f6ffnung (Schluss 156.56), Stopp danach ~143.94"
+  },
+  {
+   "date": "2026-12-18",
+   "text": "KAUFEN 2 \u00d7 TRV zur Er\u00f6ffnung (Schluss 380.27), Stopp danach ~356.72"
+  },
+  {
+   "date": "2026-12-18",
+   "text": "KAUFEN 4 \u00d7 CVX zur Er\u00f6ffnung (Schluss 200.57), Stopp danach ~187.63"
+  },
+  {
+   "date": "2026-12-18",
+   "text": "KAUFEN 3 \u00d7 ABBV zur Er\u00f6ffnung (Schluss 285.17), Stopp danach ~265.28"
   }
  ],
- "green_n": 0,
+ "green_n": 1,
  "regime": {
-  "date": "2026-12-15",
-  "risk_on": false,
-  "spy": 688.57,
-  "sma": 725.45,
-  "vix": 25.4
+  "date": "2026-12-18",
+  "risk_on": true,
+  "spy": 727.39,
+  "sma": 725.82,
+  "vix": 17.39
  },
  "watchlist": [
   "MPC",
-  "VLO",
   "PSX",
-  "MSI",
+  "VLO",
   "KO",
-  "TRV",
+  "MSI",
   "TGT",
-  "ABBV",
-  "AMGN",
-  "GILD",
-  "COP",
   "MCK",
-  "BRK-B",
-  "MRK",
-  "REGN",
-  "FAST",
-  "V",
+  "GILD",
+  "TRV",
+  "CVX",
+  "ABBV",
   "TMO",
-  "JNJ",
-  "LLY",
+  "REGN",
+  "V",
+  "COP",
   "ADP",
+  "AMGN",
+  "FAST",
+  "XOM",
   "MA",
-  "MU",
-  "MO",
-  "RSG",
-  "CTAS",
-  "AMD",
   "COST",
-  "CL",
-  "UNP"
+  "UNP",
+  "BRK-B",
+  "CRWD",
+  "CTAS",
+  "JNJ",
+  "AMD",
+  "RSG",
+  "EOG",
+  "LLY"
  ],
- "last_review": "2026-12-15"
+ "last_review": "2026-12-18"
 }
