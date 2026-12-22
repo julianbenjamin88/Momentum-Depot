@@ -38,7 +38,7 @@
   }
  },
  "start_date": "2026-12-15",
- "last_run": "2026-12-21",
+ "last_run": "2026-12-22",
  "cash": 1887.437356628418,
  "bucket": 0.0,
  "positions": {
@@ -47,45 +47,45 @@
    "entry": 360.3,
    "entry_date": "2026-12-21",
    "cost": 722.04,
-   "hi": 360.29998779296875,
-   "stop": 321.17,
-   "atr": 13.04300537109375
+   "hi": 367.239990234375,
+   "stop": 323.44,
+   "atr": 12.515005493164063
   },
   "PSX": {
    "n": 4,
    "entry": 247.68,
    "entry_date": "2026-12-21",
    "cost": 992.7,
-   "hi": 247.67999267578125,
-   "stop": 225.88,
-   "atr": 7.26550064086914
+   "hi": 251.30999755859375,
+   "stop": 227.09,
+   "atr": 6.9194999694824215
   },
   "VLO": {
    "n": 2,
    "entry": 357.83,
    "entry_date": "2026-12-21",
    "cost": 717.09,
-   "hi": 357.8299865722656,
-   "stop": 322.62,
-   "atr": 11.737464060717963
+   "hi": 365.69000244140625,
+   "stop": 325.53,
+   "atr": 11.4739990234375
   },
   "KO": {
    "n": 10,
    "entry": 93.0,
    "entry_date": "2026-12-21",
    "cost": 931.86,
-   "hi": 93.0,
+   "hi": 93.27999877929688,
    "stop": 88.12,
-   "atr": 1.6282003633782225
+   "atr": 1.5525789821071576
   },
   "MSI": {
    "n": 1,
    "entry": 559.99,
    "entry_date": "2026-12-21",
    "cost": 561.11,
-   "hi": 559.989990234375,
-   "stop": 523.66,
-   "atr": 12.10916717661193
+   "hi": 566.3499755859375,
+   "stop": 525.71,
+   "atr": 11.612791804753096
   },
   "TGT": {
    "n": 5,
@@ -94,43 +94,43 @@
    "cost": 835.77,
    "hi": 166.82000732421875,
    "stop": 151.06,
-   "atr": 5.2532508850097654
+   "atr": 5.226001739501953
   },
   "GILD": {
    "n": 6,
    "entry": 154.25,
    "entry_date": "2026-12-21",
    "cost": 927.35,
-   "hi": 154.25,
-   "stop": 141.63,
-   "atr": 4.207658043209659
+   "hi": 161.50999450683594,
+   "stop": 146.66,
+   "atr": 4.243059441337158
   },
   "TRV": {
    "n": 2,
    "entry": 380.75,
    "entry_date": "2026-12-21",
    "cost": 763.02,
-   "hi": 380.75,
-   "stop": 357.2,
-   "atr": 7.851502198105703
+   "hi": 383.739990234375,
+   "stop": 357.35,
+   "atr": 7.540552222488648
   },
   "CVX": {
    "n": 4,
    "entry": 201.56,
    "entry_date": "2026-12-21",
    "cost": 807.85,
-   "hi": 201.55999755859375,
-   "stop": 188.62,
-   "atr": 4.312998962402344
+   "hi": 208.2899932861328,
+   "stop": 193.07,
+   "atr": 4.347499084472656
   },
   "ABBV": {
    "n": 3,
    "entry": 284.02,
    "entry_date": "2026-12-21",
    "cost": 853.76,
-   "hi": 284.0199890136719,
-   "stop": 264.13,
-   "atr": 6.628501892089844
+   "hi": 288.1700134277344,
+   "stop": 265.28,
+   "atr": 6.54000244140625
   }
  },
  "dip": null,
@@ -273,89 +273,87 @@
    "stocks": 8096.57,
    "cash": 1887.44,
    "gold": 0.0
+  },
+  {
+   "date": "2026-12-22",
+   "stocks": 8207.66,
+   "cash": 1887.44,
+   "gold": 0.0
   }
  ],
  "actions": [
   {
-   "date": "2026-12-18",
-   "text": "KAUFEN 2 \u00d7 MPC zur Er\u00f6ffnung (Schluss 359.81), Stopp danach ~320.68"
+   "date": "2026-12-22",
+   "text": "Stopp MPC anheben: 321.17 \u2192 323.44"
   },
   {
-   "date": "2026-12-18",
-   "text": "KAUFEN 4 \u00d7 PSX zur Er\u00f6ffnung (Schluss 246.47), Stopp danach ~224.67"
+   "date": "2026-12-22",
+   "text": "Stopp PSX anheben: 225.88 \u2192 227.09"
   },
   {
-   "date": "2026-12-18",
-   "text": "KAUFEN 2 \u00d7 VLO zur Er\u00f6ffnung (Schluss 357.36), Stopp danach ~322.15"
+   "date": "2026-12-22",
+   "text": "Stopp VLO anheben: 322.62 \u2192 325.53"
   },
   {
-   "date": "2026-12-18",
-   "text": "KAUFEN 10 \u00d7 KO zur Er\u00f6ffnung (Schluss 93.38), Stopp danach ~88.50"
+   "date": "2026-12-22",
+   "text": "Stopp MSI anheben: 523.66 \u2192 525.71"
   },
   {
-   "date": "2026-12-18",
-   "text": "KAUFEN 1 \u00d7 MSI zur Er\u00f6ffnung (Schluss 558.38), Stopp danach ~522.05"
+   "date": "2026-12-22",
+   "text": "Stopp GILD anheben: 141.63 \u2192 146.66"
   },
   {
-   "date": "2026-12-18",
-   "text": "KAUFEN 5 \u00d7 TGT zur Er\u00f6ffnung (Schluss 166.83), Stopp danach ~151.07"
+   "date": "2026-12-22",
+   "text": "Stopp TRV anheben: 357.20 \u2192 357.35"
   },
   {
-   "date": "2026-12-18",
-   "text": "KAUFEN 6 \u00d7 GILD zur Er\u00f6ffnung (Schluss 156.56), Stopp danach ~143.94"
+   "date": "2026-12-22",
+   "text": "Stopp CVX anheben: 188.62 \u2192 193.07"
   },
   {
-   "date": "2026-12-18",
-   "text": "KAUFEN 2 \u00d7 TRV zur Er\u00f6ffnung (Schluss 380.27), Stopp danach ~356.72"
-  },
-  {
-   "date": "2026-12-18",
-   "text": "KAUFEN 4 \u00d7 CVX zur Er\u00f6ffnung (Schluss 200.57), Stopp danach ~187.63"
-  },
-  {
-   "date": "2026-12-18",
-   "text": "KAUFEN 3 \u00d7 ABBV zur Er\u00f6ffnung (Schluss 285.17), Stopp danach ~265.28"
+   "date": "2026-12-22",
+   "text": "Stopp ABBV anheben: 264.13 \u2192 265.28"
   }
  ],
- "green_n": 1,
+ "green_n": 2,
  "regime": {
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "risk_on": true,
-  "spy": 727.39,
-  "sma": 725.82,
-  "vix": 17.39
+  "spy": 728.7,
+  "sma": 723.83,
+  "vix": 17.35
  },
  "watchlist": [
   "MPC",
   "PSX",
   "VLO",
-  "KO",
   "MSI",
+  "KO",
   "TGT",
-  "MCK",
-  "GILD",
-  "TRV",
   "CVX",
-  "ABBV",
-  "TMO",
-  "REGN",
-  "V",
   "COP",
+  "GILD",
+  "MCK",
+  "TRV",
+  "ABBV",
+  "XOM",
+  "COST",
+  "CME",
   "ADP",
   "AMGN",
-  "FAST",
-  "XOM",
-  "MA",
-  "COST",
-  "UNP",
   "BRK-B",
-  "CRWD",
+  "REGN",
+  "EOG",
   "CTAS",
   "JNJ",
-  "AMD",
-  "RSG",
-  "EOG",
-  "LLY"
+  "TMO",
+  "CRWD",
+  "V",
+  "CL",
+  "PG",
+  "ALL",
+  "MA",
+  "RSG"
  ],
- "last_review": "2026-12-18"
+ "last_review": "2026-12-22"
 }
