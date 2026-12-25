@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-24",
- "generated": "2026-12-24 23:09 UTC",
+ "generated": "2026-12-25 22:59 UTC",
  "start_date": "2026-12-15",
  "start_capital": 10000.0,
- "eurusd": 1.0703,
+ "eurusd": 1.0675,
  "regime": {
   "risk_on": true,
   "spy": 740.23,
@@ -734,6 +734,6 @@
  "simulation": false,
  "dip_armed": true,
  "total": 10129.87,
- "new_day": true,
+ "new_day": false,
  "today_trades": []
 }
