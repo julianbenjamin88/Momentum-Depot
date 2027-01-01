@@ -1,9 +1,9 @@
 {
  "asof": "2026-12-31",
- "generated": "2026-12-31 23:03 UTC",
+ "generated": "2027-01-01 23:00 UTC",
  "start_date": "2026-12-15",
  "start_capital": 10000.0,
- "eurusd": 1.0629,
+ "eurusd": 1.0597,
  "regime": {
   "risk_on": false,
   "spy": 723.41,
@@ -167,7 +167,7 @@
  "gold": {
   "oz": 0.0,
   "grams": 0.0,
-  "price": 3533.6,
+  "price": 3596.7,
   "value": 0.0,
   "invested": 0.0,
   "lots": []
@@ -431,7 +431,7 @@
    "price": 273.97,
    "mom12": 0.6503,
    "mom6": 0.2207,
-   "vol": 0.368,
+   "vol": 0.3678,
    "sector": "Rohstoffe",
    "score": 1.184,
    "held": false
@@ -762,6 +762,6 @@
  "simulation": false,
  "dip_armed": true,
  "total": 10211.66,
- "new_day": true,
+ "new_day": false,
  "today_trades": []
 }
